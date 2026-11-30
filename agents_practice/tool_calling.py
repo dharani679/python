@@ -54,6 +54,7 @@ while True:
     response = llm_with_tools.invoke(messages)
     messages.append(response)
     if not response.tool_calls:
+        print("No tool calls detected. Final response from the model:")
         print("Final Response:", response.content)
         break
     for tool_call in response.tool_calls:
